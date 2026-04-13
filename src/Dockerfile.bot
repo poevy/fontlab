@@ -1,0 +1,10 @@
+FROM ghcr.io/puppeteer/puppeteer:latest
+
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+WORKDIR /home/pptruser/app
+RUN npm init -y && npm install express puppeteer
+COPY bot.js .
+
+EXPOSE 3000
+
+CMD ["node", "bot.js"]

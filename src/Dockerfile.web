@@ -1,0 +1,20 @@
+FROM python:3.10-slim
+
+RUN apt-get update && \
+    apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+RUN useradd -U -m -s /bin/bash web_user
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir Flask requests Flask-Limiter APScheduler werkzeug
+
+COPY . .
+RUN chown -R root:web_user /app && chmod -R 550 /app
+RUN mkdir -p /app/data && chown web_user:web_user /app/data
+
+USER web_user
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

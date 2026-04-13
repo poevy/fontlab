@@ -1,0 +1,36 @@
+services:
+  web:
+    image: web-baby-2-web
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: always
+    mem_limit: 256m
+    cpus: 0.25
+    environment:
+      - TERM=xterm
+    ports:
+      - "47126:5000"
+    networks:
+      - pub_net
+
+  bot:
+    image: web-baby-2-bot
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    restart: always
+    mem_limit: 500m
+    cpus: 0.25
+    environment:
+      - TERM=xterm
+    expose:
+      - "3000"
+    networks:
+      - pub_net
+    depends_on:
+      - web
+
+networks:
+  pub_net:
+    driver: bridge

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Font Lab</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page page-home">
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">EA</div>
+                <div>
+                    <div>The Font Lab</div>
+                </div>
+            </div>
+            <div class="nav-links">
+            </div>
+        </div>
+
+        <section class="hero">
+            <h1 class="hero-title">Drop your words. We spray them back in neon graffiti.</h1>
+        </section>
+
+        <section class="panel">
+            <form method="POST">
+                <label class="form-label" for="text">Your tag / phrase</label>
+                <textarea id="text" name="text" rows="6" placeholder="Type here..."></textarea>
+                <div class="actions">
+                    <input type="submit" value="Render my tag">
+                    <a class="btn" href="/report">Send weird output to admin</a>
+                </div>
+            </form>
+        </section>
+
+    </div>
+</body>
+</html>

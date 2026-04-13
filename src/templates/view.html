@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rendered Tag</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page page-view">
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">EA</div>
+                <div>
+                    <div>Street Ink Lab</div>
+                    <div class="small">Graffiti font transformer</div>
+                </div>
+            </div>
+            <div class="nav-links">
+            </div>
+        </div>
+
+        <section class="hero">
+            <p class="hero-lede">This is exactly what got sprayed. If something looks off, ping the admin.</p>
+        </section>
+
+        <section class="panel graffiti-wall">
+            <div class="form-label">Graffiti output</div>
+            <div class="graffiti-box">
+                {{ teks | safe }}
+            </div>
+        </section>
+
+        <div class="meta-links">
+            <a class="link-inline" href="/">Create another</a>
+            <a class="link-inline" href="/report">Report this wall</a>
+        </div>
+    </div>
+</body>
+</html>

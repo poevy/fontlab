@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report a Wall</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page page-report">
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">EA</div>
+                <div>
+                    <div>The Font Lab</div>
+                </div>
+            </div>
+            <div class="nav-links">
+            </div>
+        </div>
+
+        <section class="hero">
+            <h1 class="hero-title">Report a weird or broken spray.</h1>
+            <p class="hero-lede">Drop the full URL so our admin can review it. We look at exactly what you send.</p>
+        </section>
+
+        <section class="panel">
+            {% if message %}
+                <div class="message">{{ message }}</div>
+            {% endif %}
+            <form method="POST">
+                <label class="form-label" for="url">Wall link</label>
+                <input type="text" id="url" name="url" placeholder="http://web:5000/view/...">
+                <div class="note">Paste the complete link to the rendered wall.</div>
+                <div class="actions">
+                    <input type="submit" value="Ping the admin">
+                    <a class="btn" href="/">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
